@@ -1,0 +1,277 @@
+body {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  background-color: rgb(22, 22, 22);
+  background-image: url("./weather-icons/rain-bg.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#container {
+  padding: 0 15px 15px;
+  position: relative;
+}
+
+#container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(24, 24, 24, 0.7);
+  z-index: -1;
+}
+
+#layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  row-gap: 15px;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+#appTitle {
+  margin-bottom: 15px;
+  margin-top: 15px;
+  color: white;
+}
+
+#searchLayout {
+  background-color: rgb(66, 66, 66);
+  padding: 5px;
+  display: flex;
+  border-radius: 50px;
+}
+
+#cityInput,
+#searchBtn {
+  border: none;
+  outline: none;
+  padding: 12px 10px;
+  font-size: 14px;
+}
+
+#cityInput {
+  background-color: rgb(43, 43, 43);
+  color: white;
+  border-top-left-radius: 50px;
+  border-bottom-left-radius: 50px;
+}
+
+#cityInput::placeholder {
+  color: rgb(212, 212, 212);
+}
+
+#searchBtn {
+  background-color: rgb(24, 24, 24);
+  color: white;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+  border-top-right-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+#searchBtn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+#result-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  width: 100%;
+  gap: 15px;
+}
+
+#result {
+  padding: 15px;
+  display: none;
+  border-radius: 10px;
+  background-color: rgb(31, 31, 31);
+}
+
+#result.active {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+}
+
+.forecast {
+  background-color: rgb(54, 52, 52);
+  padding: 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  color: rgb(233, 241, 233);
+  display: grid;
+  row-gap: 5px;
+}
+
+.forecast h4 {
+  font-size: 16px;
+}
+
+#result img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+#cityHeader {
+  background-color: rgb(31, 31, 31);
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  column-gap: 15px;
+}
+
+#cityTitle {
+  color: white;
+  text-align: center;
+  outline: none;
+  border: none;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 40px;
+  background-color: rgb(43, 43, 43);
+}
+
+#dayName {
+  font-weight: 400;
+  color: rgb(212, 212, 212);
+  margin-top: 5px;
+  font-size: 22px;
+}
+
+#todayDate {
+  color: rgb(233, 241, 233);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+#right-header {
+  color: rgb(236, 243, 236);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#weatherDescription,
+#humidityValue,
+#tempRangeValue,
+#pressureValue {
+  font-size: 12px;
+  margin-top: 5px;
+  text-transform: capitalize;
+}
+
+#humidity {
+  margin-top: 15px;
+}
+
+#atmosphericPressure {
+  margin-top: 15px;
+}
+
+#left-header img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+#tempRange {
+  margin-top: 15px;
+}
+
+.highlight {
+  text-align: left;
+  margin-bottom: 10px;
+  color: rgb(200, 200, 200);
+  grid-column: 1 / -1;
+}
+
+#sunriseSunset {
+  background-color: rgb(31, 31, 31);
+  border-radius: 8px;
+}
+
+#sunLayout {
+  display: flex;
+  flex-direction: column;
+  row-gap: 15px;
+  padding: 10px;
+}
+
+#sun {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(54, 52, 52);
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.sun-info p {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(233, 241, 233);
+  text-align: right;
+}
+
+.sun-info h4 {
+  color: rgb(233, 241, 233);
+  margin-top: 5px;
+  font-size: 18px;
+  text-align: right;
+}
+
+/* Weekly Forecast */
+#weekly-forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+  color: rgb(233, 241, 233);
+  text-align: left;
+  background-color: rgb(31, 31, 31);
+  padding: 15px;
+  width: 100%;
+  border-radius: 8px;
+}
+
+@media (min-width: 576px) {
+  #result-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 767px) {
+  #result-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 992px) {
+  #result-container {
+    padding: 0;
+    grid-template-columns: 1fr 1fr 0.5fr;
+  }
+}
+
+@media (min-width: 1280px) {
+  #result-container {
+    padding: 0;
+  }
+}

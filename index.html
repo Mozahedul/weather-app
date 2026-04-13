@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="container">
+      <section id="layout">
+        <h1 id="appTitle">⛅ Weather Forecast</h1>
+        <div id="searchLayout">
+          <input type="text" id="cityInput" placeholder="Enter City Name" />
+          <button id="searchBtn">Get Weather</button>
+        </div>
+        <div id="loading"></div>
+        <div id="result-container">
+          <div id="result"></div>
+        </div>
+        <div id="weekly-forecast">Weekly Forecast</div>
+      </section>
+    </main>
+
+    <script src="./weather.js" type="module"></script>
+  </body>
+</html>
